@@ -1,26 +1,3 @@
-export interface PainSolutionCard {
-  id: string;
-  painTitle: string;
-  painStory: string;
-  lumosFix: string;
-  proofBadge: string;
-}
-
-export interface FeatureModule {
-  id: string;
-  badge: string;
-  title: string;
-  description: string;
-  highlights: string[];
-  wide?: boolean;
-}
-
-export interface ComparisonRow {
-  area: string;
-  legacy: string;
-  lumos: string;
-}
-
 export interface PricingPlan {
   id: string;
   name: string;
@@ -37,152 +14,97 @@ export interface FaqEntry {
   answer: string;
 }
 
+export interface ReportEntry {
+  name: string;
+  hint: string;
+}
+
 const RAW_APP_URL =
   process.env.NEXT_PUBLIC_APP_URL || "https://app.lumospdv.com.br";
 
 export const APP_BASE_URL = RAW_APP_URL.replace(/\/+$/, "");
 export const APP_LOGIN_URL = `${APP_BASE_URL}/login`;
-export const APP_REGISTER_URL = `${APP_BASE_URL}/login?mode=signup`;
 
-export const LUMOS_METRICS = {
-  cashRegisterTotal: 5420.0,
-  netMarginPercent: 39.2,
-  catalogOrdersQueue: 9,
-  pixAppointmentsCount: 16,
-};
+const SIGNUP_URL = (process.env.NEXT_PUBLIC_SIGNUP_URL || "").trim();
+const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "").replace(/\D/g, "");
+const WHATSAPP_URL = WHATSAPP_NUMBER
+  ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Quero conhecer o LumosPDV.")}`
+  : "";
 
-export const PAIN_SOLUTIONS: PainSolutionCard[] = [
+// Destino dos botões de teste: cadastro próprio, WhatsApp comercial ou, na falta de ambos, o login.
+export const APP_REGISTER_URL = SIGNUP_URL || WHATSAPP_URL || APP_LOGIN_URL;
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://lumospdv.com.br"
+).replace(/\/+$/, "");
+export const PRIVACY_URL = (process.env.NEXT_PUBLIC_PRIVACY_URL || "").trim();
+export const TERMS_URL = (process.env.NEXT_PUBLIC_TERMS_URL || "").trim();
+
+// Texto da oferta em um só lugar: ajuste aqui quando o modelo de teste for definido.
+export const TRIAL_LABEL = "Testar grátis por 14 dias";
+export const TRIAL_NOTE = "14 dias para testar, sem cartão de crédito.";
+
+export const MARQUEE_ITEMS: string[] = [
+  "Preço pela margem real",
+  "Curva ABC",
+  "CMV e giro de estoque",
+  "Cashback e fidelidade",
+  "Clientes inativos",
+  "Agenda com sinal PIX",
+  "Estoque mínimo e sugestão de compra",
+  "Kits e insumos",
+  "Comissões",
+  "Papéis e permissões",
+  "Catálogo online",
+  "Caixa com sangria e suprimento",
+  "Promoções com piso de margem",
+  "Auditoria",
+];
+
+export const FLOW_STEPS: { title: string; text: string }[] = [
   {
-    id: "caixa-cego",
-    painTitle: "O caixa nunca bate no fim do expediente?",
-    painStory:
-      "Você passa horas somando papel, cartão e PIX, mas sempre aparece diferença sem saber quem aplicou desconto, fez sangria ou cancelou venda.",
-    lumosFix:
-      "Fechamento cego por forma de pagamento, sangria e suprimento registrados, desconto de funcionário por alçada e cancelamento/reabertura auditados.",
-    proofBadge: "Caixa batido + trilha de auditoria",
+    title: "O preço já nasce do custo real",
+    text: "Compra, frete, embalagem e insumos viram o custo unitário. Taxa de cartão, imposto, custo fixo e margem entram na conta antes de o produto chegar ao balcão.",
   },
   {
-    id: "estoque-combo",
-    painTitle: "Vendeu o que não tinha ou o insumo acabou no pico?",
-    painStory:
-      "Sem baixa automática de insumos, kits e pedidos online, você perde venda no balcão, estoura o estoque no catálogo ou descobre o prejuízo tarde demais.",
-    lumosFix:
-      "Baixa de insumos e kits na venda, reserva de estoque no catálogo online, alerta de estoque mínimo, sugestão de reposição e controle de perdas.",
-    proofBadge: "Estoque sincronizado balcão + catálogo",
+    title: "O desconto respeita o papel",
+    text: "Cada papel tem o seu teto de desconto. Passou do limite, a venda pede autorização em vez de passar em branco.",
   },
   {
-    id: "agenda-no-show",
-    painTitle: "Horário vago de última hora e cliente sumindo no WhatsApp?",
-    painStory:
-      "Quando o cliente agenda sem compromisso financeiro, o profissional fica parado e você perde receita que já estava reservada na agenda.",
-    lumosFix:
-      "Agendamento online com cobrança de sinal via PIX no Mercado Pago, sincronização com Google Agenda, lembretes no WhatsApp e reagendamento pelo link.",
-    proofBadge: "Menos faltas com sinal PIX automático",
+    title: "O estoque baixa sozinho",
+    text: "Variações, kits e insumos descontam na hora. O alerta de estoque mínimo e a sugestão de compra já enxergam a venda.",
   },
   {
-    id: "lucro-invisivel",
-    painTitle: "A loja vende bem, mas você não vê o lucro de verdade?",
-    painStory:
-      "Misturar faturamento bruto com custo de mercadoria, perdas, taxas e comissões cria a ilusão de lucro enquanto a margem real encolhe.",
-    lumosFix:
-      "Cálculo de CMV, relatório de lucro, Curva ABC e comissões automáticas por profissional para você decidir com base em margem real.",
-    proofBadge: "CMV, lucro real e comissões claras",
+    title: "Cashback e pontos entram no caixa",
+    text: "O cliente acumula e usa o saldo na própria venda. O estorno acontece sozinho se a venda for cancelada.",
+  },
+  {
+    title: "A comissão fica calculada",
+    text: "Quem vendeu, quanto vendeu e quanto ganha. Sem planilha paralela no fim do mês.",
+  },
+  {
+    title: "O custo fica congelado",
+    text: "A venda guarda o custo do momento. Se o fornecedor reajustar depois, os relatórios antigos não mudam.",
+  },
+  {
+    title: "Tudo deixa rastro",
+    text: "Cancelar uma venda exige motivo e confirmação de senha, e fica registrado: quem, quando e por quê.",
   },
 ];
 
-export const FEATURE_MODULES: FeatureModule[] = [
-  {
-    id: "pdv",
-    badge: "PDV • FRENTE DE CAIXA",
-    title: "LumosPDV no Balcão com Fechamento Cego e Cupom Térmico",
-    description:
-      "Agilize o atendimento com leitura por SKU/código de barras, impressão térmica, sangria, suprimento, cancelamento/reabertura e desconto de equipe com alçada.",
-    highlights: [
-      "Fechamento por forma de pagamento",
-      "Cancelamento e reabertura auditados",
-      "Desconto de funcionário com regra de margem",
-    ],
-    wide: true,
-  },
-  {
-    id: "estoque",
-    badge: "ERP • INSUMOS & KITS",
-    title: "Baixa Automática de Insumos, Kits e Controle de Perdas",
-    description:
-      "Desconte matérias-primas, porções e componentes de kits em tempo real, com alerta de estoque mínimo, sugestão de reposição e registro de perdas/uso interno.",
-    highlights: [
-      "Ficha técnica e kits de produtos",
-      "Reposição inteligente e perdas",
-    ],
-  },
-  {
-    id: "catalogo",
-    badge: "OMNICHANNEL • CATÁLOGO",
-    title: "Vitrine Digital com Reserva de Estoque e Fila no PDV",
-    description:
-      "Receba pedidos online com reserva automática de estoque e envio direto para a operação do caixa, evitando vendas duplicadas.",
-    highlights: [
-      "Reserva de estoque por pedido",
-      "Aceite e impressão no fluxo do PDV",
-    ],
-  },
-  {
-    id: "agenda",
-    badge: "SERVIÇOS • AGENDA & PIX",
-    title: "Agendamento 24/7 com Sinal via Mercado Pago e Google Agenda",
-    description:
-      "Reduza faltas exigindo sinal via PIX na confirmação do horário, com sincronização no Google Agenda e reagendamento pelo próprio cliente.",
-    highlights: [
-      "Confirmação automática via webhook",
-      "Gestão de horário pelo cliente",
-    ],
-    wide: true,
-  },
-  {
-    id: "crm",
-    badge: "CRM • FIDELIDADE & WHATSAPP",
-    title: "Cashback no PDV, Clientes Inativos e Avisos via WhatsApp",
-    description:
-      "Aumente a recompra com cashback integrado ao caixa, identificação de clientes inativos, aniversariantes e lembretes automáticos.",
-    highlights: [
-      "Saldo de cashback no PDV",
-      "Recuperação e avisos no WhatsApp",
-    ],
-  },
-  {
-    id: "financeiro",
-    badge: "ERP • LUCRO REAL & RBAC",
-    title: "CMV, Relatório de Lucro, Curva ABC, Comissões e Auditoria",
-    description:
-      "Acompanhe o lucro líquido real, margem por venda, comissões da equipe e permissões granulares com trilha de auditoria.",
-    highlights: [
-      "Cálculo de CMV e lucro real",
-      "Comissões, Curva ABC e papéis de acesso",
-    ],
-  },
-];
-
-export const COMPARISON_ROWS: ComparisonRow[] = [
-  {
-    area: "Fechamento de caixa",
-    legacy: "Conferência demorada no fim do dia com sobra ou falta sem rastreio",
-    lumos: "Fechamento cego por forma de pagamento com sangria, suprimento e auditoria",
-  },
-  {
-    area: "Estoque e insumos",
-    legacy: "Planilhas soltas e ruptura inesperada durante o pico de vendas",
-    lumos: "Baixa por insumos/kits, reserva no catálogo e alerta de reposição",
-  },
-  {
-    area: "Pedidos e agenda",
-    legacy: "Pedidos perdidos no WhatsApp e horários vagos por falta de comparecimento",
-    lumos: "Catálogo integrado ao PDV e agenda com cobrança de sinal via PIX",
-  },
-  {
-    area: "Lucro e equipe",
-    legacy: "Faturamento aparente sem clareza do lucro real nem controle de descontos",
-    lumos: "CMV, relatório de lucro, comissões automáticas e permissões por função",
-  },
+export const REPORTS: ReportEntry[] = [
+  { name: "Vendas", hint: "Faturamento, ticket e forma de pagamento" },
+  { name: "Lucro real", hint: "Por produto, categoria, vendedor e dia" },
+  { name: "CMV", hint: "Custo vendido, giro e dias de estoque" },
+  { name: "Curva ABC", hint: "Onde está o peso do seu resultado" },
+  { name: "Estoque", hint: "Saldo e valor a custo por variação" },
+  { name: "Reposição", hint: "O que comprar, quanto e de quem" },
+  { name: "Perdas", hint: "Quebra, vencimento e extravio" },
+  { name: "Uso interno", hint: "Cortesias com custo real" },
+  { name: "Cancelamentos", hint: "Quem cancelou e por quê" },
+  { name: "Caixa", hint: "Fechamento por forma de pagamento" },
+  { name: "Clientes", hint: "Ranking e cadastrados sem compra" },
+  { name: "Promoções", hint: "Resultado de cada campanha" },
 ];
 
 export const PRICING_PLANS: PricingPlan[] = [
@@ -191,12 +113,13 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: "Essencial",
     monthlyPrice: 89,
     annualMonthlyPrice: 71,
-    description: "Para quem quer organizar o caixa, produtos e vendas do balcão.",
-    ctaLabel: "Testar 14 Dias Grátis",
+    description: "Para organizar preço, caixa e vendas do balcão.",
+    ctaLabel: "Começar no Essencial",
     features: [
       "1 operador de caixa incluso",
-      "LumosPDV com impressão térmica e sangria/suprimento",
-      "Cadastro de produtos, categorias e estoque",
+      "Precificação pela margem real",
+      "PDV com impressão térmica, sangria e suprimento",
+      "Produtos com variações, categorias e estoque",
       "Relatórios de vendas e fechamento de caixa",
     ],
   },
@@ -205,15 +128,15 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: "Pro Multi-Canal",
     monthlyPrice: 149,
     annualMonthlyPrice: 119,
-    description: "Para negócios que unem PDV, insumos, catálogo online, agenda e CRM.",
-    ctaLabel: "Garantir Plano Pro",
+    description: "Para quem junta balcão, estoque inteligente, agenda e relacionamento.",
+    ctaLabel: "Escolher o Pro",
     highlighted: true,
     features: [
       "Até 3 operadores de caixa",
-      "Insumos, kits, reposição e controle de perdas",
-      "Catálogo público online integrado ao PDV",
-      "Agenda online com sinal PIX e Google Agenda",
-      "CRM com cashback e avisos via WhatsApp",
+      "Insumos, kits, estoque mínimo e sugestão de compra",
+      "Catálogo online integrado ao PDV",
+      "Agenda com sinal via PIX e Google Agenda",
+      "CRM com cashback, fidelidade e clientes inativos",
     ],
   },
   {
@@ -221,46 +144,150 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: "Scale Equipe",
     monthlyPrice: 249,
     annualMonthlyPrice: 199,
-    description: "Para operações com equipe ampliada, comissões e análise de lucro real.",
-    ctaLabel: "Começar Agora no Scale",
+    description: "Para equipe maior, comissões e análise de lucro a fundo.",
+    ctaLabel: "Falar sobre o Scale",
     features: [
       "Operadores de caixa ilimitados",
       "Tudo do plano Pro Multi-Canal",
-      "CMV, relatório de lucro, Curva ABC e comissões",
-      "Papéis personalizados e auditoria imutável",
+      "CMV, lucro real, Curva ABC e comissões",
+      "Papéis personalizados e auditoria",
     ],
   },
 ];
 
 export const FAQ_ITEMS: FaqEntry[] = [
   {
-    question: "Preciso informar cartão de crédito para testar o LumosPDV por 14 dias?",
+    question: "Como o Lumos calcula o preço de venda?",
     answer:
-      "Não. Você cria sua conta, testa os módulos de PDV, ERP e CRM no seu ritmo por 14 dias e só escolhe um plano quando quiser continuar.",
+      "Ele parte do custo unitário real (compra, frete, embalagem e insumos, divididos pela quantidade) e divide por 1 menos a soma de taxa de cartão, impostos, custo fixo rateado e margem desejada. Assim a margem é sobre o preço de venda, que é a conta que bate com o seu caixa. Varejo e atacado têm margens separadas.",
   },
   {
-    question: "O LumosPDV funciona com impressora térmica de cupom e leitor de código de barras?",
+    question: "Qual a diferença entre markup e margem?",
     answer:
-      "Sim. O sistema conta com configuração de impressão térmica e fluxo rápido por SKU ou código de barras no PDV.",
+      "Markup é o percentual somado ao custo; margem é a parte do preço que sobra como lucro. Somar 35% ao custo não entrega 35% de lucro, porque taxa de cartão, imposto e custo fixo saem do preço de venda. A calculadora no topo da página mostra a diferença com os seus números.",
   },
   {
-    question: "Como funciona a cobrança de sinal via PIX na agenda?",
+    question: "Preciso informar cartão de crédito para testar?",
     answer:
-      "Ao agendar pelo link público, o cliente pode pagar o sinal via Mercado Pago. O sistema atualiza o status automaticamente por webhook e permite que o cliente gerencie o agendamento pelo token do link.",
+      "Não. Você cria sua conta, usa o sistema no seu ritmo durante o período de teste e só escolhe um plano quando quiser continuar.",
   },
   {
-    question: "Os pedidos feitos no catálogo online vão direto para o caixa?",
+    question: "Funciona com impressora térmica e leitor de código de barras?",
     answer:
-      "Sim. O catálogo público reserva o estoque e envia os pedidos para a gestão de pedidos do catálogo integrada ao fluxo do PDV.",
+      "Sim. O PDV tem configuração de impressão térmica de comprovante e fluxo rápido por SKU ou código de barras.",
   },
   {
-    question: "Consigo controlar comissões, descontos de equipe e permissões?",
+    question: "Como funciona o sinal via PIX na agenda?",
     answer:
-      "Sim. É possível configurar papéis e permissões por usuário, regras de desconto para funcionários e acompanhamento de comissões.",
+      "Ao agendar pelo link público, o cliente paga o sinal pelo Mercado Pago. O sistema atualiza o status do agendamento automaticamente, e o cliente pode gerenciar o horário pelo próprio link.",
+  },
+  {
+    question: "Os avisos de WhatsApp são automáticos?",
+    answer:
+      "Lembrete de horário, convite da lista de espera e mensagem para clientes inativos saem pela conexão de WhatsApp que você configura no sistema. Você escolhe a janela de inatividade: 30, 60 ou 90 dias.",
+  },
+  {
+    question: "Posso controlar o que cada pessoa da equipe enxerga?",
+    answer:
+      "Sim. O dono cria papéis, escolhe o que cada um vê e edita no sistema e atribui a cada pessoa. Também há limites de desconto por papel e cancelamento de venda com motivo e senha.",
   },
   {
     question: "Posso cancelar quando quiser?",
     answer:
-      "Sim. Nos planos mensais não há fidelidade forçada; você pode gerenciar ou cancelar sua assinatura quando desejar.",
+      "Sim. Nos planos mensais não há fidelidade forçada; você pode gerenciar ou cancelar a assinatura quando desejar.",
   },
+];
+
+
+export interface Pillar {
+  id: string;
+  title: string;
+  text: string;
+  wide?: boolean;
+}
+
+export const PILLARS: Pillar[] = [
+  {
+    id: "preco",
+    title: "Precificação pela margem real",
+    text: "Custo de compra, frete, embalagem e insumos viram o custo unitário. O preço nasce dele, com cartão, imposto, custo fixo e lucro na conta certa.",
+  },
+  {
+    id: "pdv",
+    title: "PDV com fechamento por forma de pagamento",
+    text: "Venda por SKU ou código de barras, cupom térmico, sangria, suprimento e cancelamento com motivo.",
+  },
+  {
+    id: "lucro",
+    title: "Lucro real, CMV e Curva ABC",
+    text: "Do faturamento ao lucro, item por item. Descubra quais poucos produtos pagam a conta de todos.",
+  },
+  {
+    id: "estoque",
+    title: "Estoque que avisa o que comprar",
+    text: "Estoque mínimo, giro e prazo do fornecedor viram sugestão de compra. Kits e insumos baixam na venda.",
+  },
+  {
+    id: "crm",
+    title: "CRM com cashback e clientes inativos",
+    text: "Saldo de cashback aplicado no caixa, fidelidade por pontos e a lista de quem parou de comprar.",
+  },
+  {
+    id: "controle",
+    title: "Controle de equipe e caixa",
+    text: "Papéis sob medida, teto de desconto por papel, cancelamento com senha e trilha de auditoria.",
+  },
+  {
+    id: "completo",
+    title: "Tudo junto: PDV, ERP e CRM",
+    text: "Um só sistema para balcão, estoque, agenda, catálogo online, promoções e financeiro operacional.",
+    wide: true,
+  },
+];
+
+export interface UseCase {
+  title: string;
+  text: string;
+  grupo: "Loja" | "Serviço" | "Revenda";
+}
+
+export const USE_CASES: UseCase[] = [
+  { grupo: "Loja", title: "Bijuteria e acessórios", text: "Muitas variações de cor e tamanho, ticket baixo e giro alto. A Curva ABC mostra o que paga a prateleira." },
+  { grupo: "Loja", title: "Maquiagem e cosméticos", text: "Insumos, kits e promoções com piso de margem para não vender volume no prejuízo." },
+  { grupo: "Loja", title: "Pet shop", text: "Ração, medicamento e banho e tosa no mesmo caixa, com agenda e comissão do banhista." },
+  { grupo: "Loja", title: "Loja de suplementos", text: "Alto giro, validade curta e cliente recorrente: fidelidade e cashback no balcão." },
+  { grupo: "Loja", title: "Conveniência e quiosque", text: "Fechamento por turno, sangria registrada e conferência por forma de pagamento." },
+  { grupo: "Loja", title: "Papelaria e presentes", text: "Kits montados, datas sazonais e catálogo online com retirada na loja." },
+  { grupo: "Serviço", title: "Salão de beleza", text: "Agenda com sinal via PIX, comissão por profissional e produto vendido no mesmo caixa do serviço." },
+  { grupo: "Serviço", title: "Barbearia", text: "Horário garantido, lista de espera avisada e comissão calculada por atendimento." },
+  { grupo: "Serviço", title: "Clínica de estética", text: "Procedimentos, pacotes e recompra: histórico do cliente e retorno agendado." },
+  { grupo: "Serviço", title: "Estúdio de tatuagem e piercing", text: "Sinal para reservar a sessão, materiais como insumo e orçamento com margem." },
+  { grupo: "Revenda", title: "Atacado e revenda", text: "Dois preços por produto, varejo e atacado, com margem separada e cliente em cada venda." },
+  { grupo: "Revenda", title: "Loja com catálogo online", text: "Pedidos do Instagram e do site entram na fila do PDV, com estoque reservado." },
+];
+
+export interface ModularModule {
+  nome: string;
+  texto: string;
+}
+
+export const MODULAR_MODULES: ModularModule[] = [
+  { nome: "Precificação e cadastro", texto: "Custo real, margem, varejo e atacado, insumos e fornecedores. Funciona sem caixa." },
+  { nome: "Estoque e compras", texto: "Saldo por variação, mínimo, sugestão de compra, entrada de mercadoria e perdas." },
+  { nome: "Agenda e serviços", texto: "Profissionais, horários, sinal via PIX, Google Agenda e lista de espera." },
+  { nome: "Catálogo online", texto: "Vitrine pública com pedidos que caem direto na fila do PDV." },
+  { nome: "CRM e fidelidade", texto: "Clientes, histórico, cashback, pontos e inativos." },
+  { nome: "Financeiro e comissões", texto: "Lucro real, CMV, Curva ABC, comissões e fechamento de caixa." },
+];
+
+export interface StatItem {
+  valor: string;
+  rotulo: string;
+}
+
+export const STATS: StatItem[] = [
+  { valor: "27", rotulo: "módulos no mesmo sistema" },
+  { valor: "12", rotulo: "relatórios prontos, sem planilha" },
+  { valor: "7", rotulo: "efeitos de cada venda registrada" },
+  { valor: "1", rotulo: "lugar para preço, caixa e lucro" },
 ];

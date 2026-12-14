@@ -1,57 +1,61 @@
-import React from "react";
-import { APP_LOGIN_URL, APP_REGISTER_URL } from "@/data/lumosData";
-import {
-  BrandLogoImg,
-  BrandLogoLink,
-  LandingRoot,
-  NavActions,
-  Navbar,
-  NavItemLink,
-  NavMenu,
-  PageContainer,
-  PrimaryCtaButton,
-  SecondaryCtaButton,
-  TopAnnouncementBar,
-} from "@/components/landing/LandingStyles";
-import { HeroAndDemoSection } from "@/components/landing/HeroAndDemoSection";
-import { ConversionSections } from "@/components/landing/ConversionSections";
+import { Header } from "@/components/landing/Header";
+import { Hero } from "@/components/landing/Hero";
+import { Marquee } from "@/components/landing/Marquee";
+import { Pillars } from "@/components/landing/Pillars";
+import { FlowSection } from "@/components/landing/FlowSection";
+import { PricingSection } from "@/components/landing/PricingSection";
+import { DashboardSection } from "@/components/landing/DashboardSection";
+import { ProfitSection } from "@/components/landing/ProfitSection";
+import { AbcSection } from "@/components/landing/AbcSection";
+import { AgendaSection } from "@/components/landing/AgendaSection";
+import { CommissionsSection } from "@/components/landing/CommissionsSection";
+import { CrmSection } from "@/components/landing/CrmSection";
+import { WhatsappSection } from "@/components/landing/WhatsappSection";
+import { KanbanSection } from "@/components/landing/KanbanSection";
+import { SettingsSection } from "@/components/landing/SettingsSection";
+import { ModularSection } from "@/components/landing/ModularSection";
+import { ControlSection } from "@/components/landing/ControlSection";
+import { OpsSection } from "@/components/landing/OpsSection";
+import { ReportsSection } from "@/components/landing/ReportsSection";
+import { UseCases } from "@/components/landing/UseCases";
+import { StatsBand } from "@/components/landing/StatsBand";
+import { Plans } from "@/components/landing/Plans";
+import { Faq } from "@/components/landing/Faq";
+import { FinalCta } from "@/components/landing/FinalCta";
+import { Footer } from "@/components/landing/Footer";
+import { MobileBar } from "@/components/landing/MobileBar";
 
-export default function HomePage() {
+export default function Home() {
   return (
-    <LandingRoot>
-      <TopAnnouncementBar>
-        LANÇAMENTO LUMOSPDV: 14 DIAS GRÁTIS SEM CARTÃO + ATÉ 20% NO PLANO ANUAL
-      </TopAnnouncementBar>
-
-      <PageContainer>
-        <Navbar>
-          <BrandLogoLink href="#" aria-label="LumosPDV Início">
-            <BrandLogoImg src="/lumos-logo-header.png" alt="LumosPDV" />
-          </BrandLogoLink>
-
-          <NavMenu>
-            <NavItemLink href="#dores">Dores Reais</NavItemLink>
-            <NavItemLink href="#demonstracao">Demonstração</NavItemLink>
-            <NavItemLink href="#modulos">Funcionalidades</NavItemLink>
-            <NavItemLink href="#planos">Planos</NavItemLink>
-            <NavItemLink href="#faq">FAQ</NavItemLink>
-          </NavMenu>
-
-          <NavActions>
-            <SecondaryCtaButton href={APP_LOGIN_URL} $size="sm">
-              Entrar
-            </SecondaryCtaButton>
-            <PrimaryCtaButton href={APP_REGISTER_URL} $size="sm">
-              Começar Grátis
-            </PrimaryCtaButton>
-          </NavActions>
-        </Navbar>
-      </PageContainer>
-
+    <>
+      <Header />
       <main>
-        <HeroAndDemoSection />
-        <ConversionSections />
+        <Hero />
+        <Marquee />
+        <Pillars />
+        <FlowSection />
+        <PricingSection />
+        <DashboardSection />
+        <ProfitSection />
+        <AbcSection />
+        <AgendaSection />
+        <CommissionsSection />
+        <CrmSection />
+        <WhatsappSection />
+        <KanbanSection />
+        <ControlSection />
+        <OpsSection />
+        <SettingsSection />
+        <ReportsSection />
+        <UseCases />
+        <ModularSection />
+        <StatsBand />
+        <Plans />
+        <Faq />
+        <FinalCta />
       </main>
-    </LandingRoot>
+      <Footer />
+      <MobileBar />
+    </>
   );
 }
